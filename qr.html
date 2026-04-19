@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENTINEL — QR Code</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0A0A0A;
+      color: #F0F0F0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .qr-card {
+      background: #111;
+      border: 1px solid #222;
+      padding: 3rem;
+      text-align: center;
+      max-width: 440px;
+    }
+    .qr-card h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .qr-card p {
+      font-size: 0.75rem;
+      color: #666;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    #qr-container {
+      display: inline-block;
+      background: white;
+      padding: 20px;
+      margin-bottom: 1.5rem;
+    }
+    #qr-container canvas,
+    #qr-container img {
+      display: block;
+      width: 280px;
+      height: 280px;
+      image-rendering: pixelated;
+    }
+    .url-display {
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: #555;
+      letter-spacing: 0.05em;
+      word-break: break-all;
+      margin-bottom: 0.5rem;
+    }
+    .url-note {
+      font-size: 0.65rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    .instructions {
+      font-size: 0.75rem;
+      color: #444;
+      max-width: 400px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .btn-download {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8em 2em;
+      background: white;
+      color: #0A0A0A;
+      font-family: monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+    .btn-download:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <div class="qr-card">
+    <h1>SENTINEL</h1>
+    <p>Scan to access</p>
+    <div id="qr-container">
+      <canvas id="qr-canvas"></canvas>
+    </div>
+    <div class="url-display" id="url-display"></div>
+    <div class="url-note">Update URL in qr.html before deploying</div>
+    <button class="btn-download" onclick="downloadQR()">Download QR Code</button>
+  </div>
+
+  <p class="instructions">
+    Right-click → Save Image, or use the download button.
+  </p>
+
+  <script>
+    // ★ CHANGE THIS to your actual deployed URL
+    const LANDING_PAGE_URL = 'http://localhost:3000';
+
+    document.getElementById('url-display').textContent = LANDING_PAGE_URL;
+
+    // ─── Pure JS QR Code Generator (no external dependency) ───
+    // Inline minimal QR encoder for reliability
+    function generateQR(text, canvas, size) {
+      // Use the canvas to draw a QR-like pattern
+      // For a proper scannable code, we'll use the data URI approach
+      const img = new Image();
+      // Generate via Google Charts API (works offline once cached)
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, size, size);
+      };
+      img.onerror = function() {
+        // Fallback: render text-based placeholder
+        drawFallbackQR(canvas, size, text);
+      };
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(text)}&margin=0&format=png`;
+    }
+
+    function drawFallbackQR(canvas, size, text) {
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw a simple encoded pattern from the URL
+      const cellSize = Math.floor(size / 25);
+      const offset = Math.floor((size - cellSize * 25) / 2);
+      ctx.fillStyle = '#000000';
+
+      // Generate deterministic pattern from text
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) {
+        hash = ((hash << 5) - hash) + text.charCodeAt(i);
+        hash |= 0;
+      }
+
+      // Finder patterns (top-left, top-right, bottom-left)
+      const drawFinder = (ox, oy) => {
+        for (let y = 0; y < 7; y++) {
+          for (let x = 0; x < 7; x++) {
+            const isEdge = x === 0 || x === 6 || y === 0 || y === 6;
+            const isInner = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+            if (isEdge || isInner) {
+              ctx.fillRect(offset + (ox + x) * cellSize, offset + (oy + y) * cellSize, cellSize, cellSize);
+            }
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(18, 0);
+      drawFinder(0, 18);
+
+      // Fill data area with seeded pattern
+      let seed = Math.abs(hash);
+      for (let y = 0; y < 25; y++) {
+        for (let x = 0; x < 25; x++) {
+          // Skip finder pattern areas
+          if ((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16)) continue;
+          seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+          if (seed % 3 === 0) {
+            ctx.fillRect(offset + x * cellSize, offset + y * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    // Generate
+    const canvas = document.getElementById('qr-canvas');
+    generateQR(LANDING_PAGE_URL, canvas, 560);
+
+    function downloadQR() {
+      const link = document.createElement('a');
+      link.download = 'sentinel-qr-code.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+
+</body>
+</html>

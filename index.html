@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SENTINEL — AI-Powered Crowd Intelligence. Predict. Prevent. Protect. Real-time detection, movement prediction, and dynamic exit optimization for high-density environments.">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <title>SENTINEL — AI-Powered Crowd Intelligence</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230A0A0A%22/><rect x=%2220%22 y=%2220%22 width=%2260%22 height=%2260%22 fill=%22none%22 stroke=%22white%22 stroke-width=%226%22/><circle cx=%2250%22 cy=%2250%22 r=%2212%22 fill=%22white%22/></svg>">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       NOISE OVERLAY — Premium grain texture
+       ════════════════════════════════════════════ -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       SCROLL PROGRESS
+       ════════════════════════════════════════════ -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       NAVIGATION
+       ════════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-mark">
+          <img src="assets/sentinel-logo.png" alt="Sentinel logo" class="nav__brand-logo">
+        </div>
+        <span>SENTINEL</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#pivot" class="nav__link" id="nav-intelligence">Intelligence</a></li>
+        <li><a href="#founders" class="nav__link" id="nav-founders">Team</a></li>
+        <li><a href="#tech" class="nav__link" id="nav-architecture">Architecture</a></li>
+      </ul>
+      <a href="#contact" class="nav__cta" id="nav-cta">Request Access</a>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 1 — HERO
+       ════════════════════════════════════════════ -->
+  <section class="hero section section--flush" id="hero">
+    <div class="hero__sticky">
+
+      <!-- Video Background -->
+      <div class="hero__video-wrap">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="assets/hero-poster.png"
+        >
+        </video>
+        <img
+          src="assets/hero-poster.png"
+          alt=""
+          aria-hidden="true"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4;filter:grayscale(100%) contrast(1.2);"
+        >
+      </div>
+
+      <!-- Canvas Detection Overlay -->
+      <canvas class="hero__canvas" id="hero-canvas"></canvas>
+
+      <!-- Grid Overlay -->
+      <div class="hero__grid-overlay" aria-hidden="true"></div>
+
+      <!-- Scanline -->
+      <div class="hero__scanline" aria-hidden="true"></div>
+
+
+      <!-- HUD Data Panels -->
+      <div class="hero__hud hero__hud--top-right">
+        <div class="hud-box">
+          <div class="hud-box__title">Entities Tracked</div>
+          <div class="hud-box__value" id="hud-object-count">0</div>
+          <div class="hud-box__sub">LIVE MONITORING ACTIVE</div>
+        </div>
+      </div>
+
+      <div class="hero__hud hero__hud--bottom-left">
+        <div class="hud-box">
+          <div class="hud-box__title">Latency</div>
+          <div class="hud-box__value"><span id="hud-latency">0</span>ms</div>
+          <div class="hud-box__sub">EDGE PROCESSING</div>
+        </div>
+      </div>
+
+      <div class="hero__hud hero__hud--bottom-right">
+        <div class="hud-box">
+          <div class="hud-box__title">Frame Rate</div>
+          <div class="hud-box__value"><span id="hud-fps">0</span> FPS</div>
+          <div class="hud-box__sub">INFERENCE PIPELINE</div>
+        </div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="hero__content">
+        <p class="hero__label t-caption">AI-POWERED CROWD INTELLIGENCE</p>
+        <h1 class="hero__title t-display">
+          <span>SENTINEL</span>
+        </h1>
+        <p class="hero__subtitle t-subheading" style="max-width: 420px;">
+          Predict. Prevent. Protect.
+        </p>
+
+        <!-- Rotating status micro-lines -->
+        <div class="hero__status" aria-live="polite">
+          <div class="hero__status-line active">Analyzing crowd density</div>
+          <div class="hero__status-line">Predicting movement patterns</div>
+          <div class="hero__status-line">Optimizing safe exits</div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <div class="hero__stat-value" data-target="12" data-suffix="ms">0ms</div>
+            <div class="hero__stat-label">Inference Latency</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value" data-target="99.2" data-suffix="%">0%</div>
+            <div class="hero__stat-label">Detection Accuracy</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value" data-target="10000" data-suffix="+">0</div>
+            <div class="hero__stat-label">Concurrent Entities</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 1.5 — HOW SENTINEL PREVENTS CHAOS
+       ════════════════════════════════════════════ -->
+  <section class="flow-section section" id="flow">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="flow-section__header">
+        <p class="t-caption reveal">SYSTEM IN ACTION</p>
+        <h2 class="t-heading reveal parallax-heading" style="max-width: 650px;">
+          How Sentinel<br>Prevents Chaos
+        </h2>
+        <p class="t-subheading reveal" style="max-width: 400px; margin-top: var(--space-xs);">
+          Real-time crowd intelligence in action
+        </p>
+      </div>
+
+      <!-- Flow Pipeline -->
+      <div class="flow-pipeline" id="flow-pipeline">
+
+        <!-- Particle canvas (behind the nodes) -->
+        <canvas class="flow-pipeline__canvas" id="flow-canvas"></canvas>
+
+        <!-- Connection lines (SVG drawn between nodes) -->
+        <svg class="flow-pipeline__lines" id="flow-lines" aria-hidden="true"></svg>
+
+        <!-- Step 1: Scan -->
+        <div class="flow-node" data-step="1">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M1 1h6v6H1zM17 1h6v6h-6zM1 17h6v6H1z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 5v2M12 17v2M5 12h2M17 12h2"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">Live Scan</h4>
+          <p class="flow-node__text">Crowd detected via camera feeds</p>
+        </div>
+
+        <!-- Step 2: Analyze -->
+        <div class="flow-node" data-step="2">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 15h4l3-6 4 10 3-8h4"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">Density Analysis</h4>
+          <p class="flow-node__text">Real-time distribution mapped</p>
+        </div>
+
+        <!-- Step 3: Predict -->
+        <div class="flow-node" data-step="3">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">Risk Prediction</h4>
+          <p class="flow-node__text">Overcrowding identified early</p>
+        </div>
+
+        <!-- Step 4: Decide -->
+        <div class="flow-node" data-step="4">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12l3 3 5-6"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">Smart Routing</h4>
+          <p class="flow-node__text">Optimal exits calculated live</p>
+        </div>
+
+        <!-- Step 5: Guide (User Touchpoint) -->
+        <div class="flow-node flow-node--highlight" data-step="5">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">User Navigation</h4>
+          <p class="flow-node__text">Guided to safest exits</p>
+          <div class="flow-node__badge">PUBLIC DASHBOARD</div>
+          <div class="flow-node__micro">QR → Scan → Navigate safely</div>
+        </div>
+
+        <!-- Step 6: Stabilize -->
+        <div class="flow-node" data-step="6">
+          <div class="flow-node__glow"></div>
+          <div class="flow-node__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 6h6M9 9h6"/>
+            </svg>
+          </div>
+          <h4 class="flow-node__title">Crowd Stabilized</h4>
+          <p class="flow-node__text">Flow balanced, panic prevented</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 2 — THE PIVOT
+       ════════════════════════════════════════════ -->
+  <section class="pivot section" id="pivot">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="pivot__header">
+        <p class="pivot__label t-caption reveal">INTELLIGENCE EVOLUTION</p>
+        <h2 class="t-heading reveal parallax-heading" style="max-width: 700px;">
+          From Reaction<br>→ Prediction
+        </h2>
+        <p class="t-subheading reveal" style="max-width: 500px; margin-top: var(--space-sm);">
+          Not just seeing crowds — understanding movement.
+        </p>
+      </div>
+
+      <!-- Comparison Grid -->
+      <div class="pivot__comparison">
+
+        <!-- Legacy: Heatmap -->
+        <div class="pivot__legacy reveal--left">
+          <div class="pivot__legacy-badge">Deprecated</div>
+          <h3 class="pivot__legacy-title">Heatmaps</h3>
+          <p class="pivot__legacy-text">
+            Static. Delayed. Reactive.<br>
+            No directional data. No prediction.
+          </p>
+          <div class="pivot__heatmap">
+            <div class="pivot__heatmap-blob pivot__heatmap-blob--1"></div>
+            <div class="pivot__heatmap-blob pivot__heatmap-blob--2"></div>
+            <div class="pivot__heatmap-blob pivot__heatmap-blob--3"></div>
+            <div class="pivot__heatmap-strike"></div>
+            <div class="pivot__heatmap-label">STATIC · REACTIVE · LEGACY</div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="pivot__arrow reveal--scale" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <line x1="5" y1="20" x2="35" y2="20" />
+            <polyline points="28,14 35,20 28,26" />
+          </svg>
+        </div>
+
+        <!-- New: Vector Flow -->
+        <div class="pivot__new reveal--right">
+          <div class="pivot__new-badge">Sentinel</div>
+          <h3 class="pivot__new-title">Vector Flow Intelligence</h3>
+          <p class="pivot__new-text">
+            Dynamic. Predictive. Adaptive.<br>
+            Real-time crowd vectors with exit routing.
+          </p>
+          <canvas class="pivot__vector-canvas" id="vector-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="pivot__metrics">
+        <div class="pivot__metric reveal">
+          <div class="pivot__metric-value" data-target="340" data-suffix="%" data-prefix="+">0%</div>
+          <div class="pivot__metric-label">Exit Throughput</div>
+          <p class="pivot__metric-desc">Dynamic path recalculation every 200ms.</p>
+        </div>
+        <div class="pivot__metric reveal">
+          <div class="pivot__metric-value" data-target="94" data-suffix="%" data-prefix="">0%</div>
+          <div class="pivot__metric-label">Stress Index Accuracy</div>
+          <p class="pivot__metric-desc">Pressure prediction before critical thresholds.</p>
+        </div>
+        <div class="pivot__metric reveal">
+          <div class="pivot__metric-value" data-target="8" data-suffix="min" data-prefix="−">0min</div>
+          <div class="pivot__metric-label">Evacuation Reduction</div>
+          <p class="pivot__metric-desc">Optimized flow distribution across all exits.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 3 — FOUNDERS
+       ════════════════════════════════════════════ -->
+  <section class="founders section" id="founders">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="founders__header">
+        <p class="t-caption reveal">FOUNDING TEAM</p>
+        <h2 class="t-heading reveal parallax-heading" style="max-width: 600px;">
+          Built by engineers,<br>not evangelists.
+        </h2>
+      </div>
+
+      <!-- Founder Cards Grid -->
+      <div class="founders__grid">
+
+        <!-- Founder 1: CEO -->
+        <div class="founder-card" id="founder-ceo">
+          <div class="founder-card__index">01</div>
+          <div class="founder-card__photo-wrap">
+            <img src="assets/founder-shanthan.jpg" alt="Shanthan" class="founder-card__photo">
+          </div>
+          <h3 class="founder-card__name">Shanthan</h3>
+          <div class="founder-card__role">Chief Executive Officer</div>
+          <div class="founder-card__divider"></div>
+          <p class="founder-card__desc">Drives Sentinel's vision and AI strategy. Leads the core detection pipeline, real-time inference architecture, and overall system design — ensuring the product solves real crowd safety problems at scale.</p>
+        </div>
+
+        <!-- Founder 2: COO -->
+        <div class="founder-card" id="founder-coo">
+          <div class="founder-card__index">02</div>
+          <div class="founder-card__photo-wrap">
+            <img src="assets/founder-aditya.jpg" alt="Aditya" class="founder-card__photo">
+          </div>
+          <h3 class="founder-card__name">Aditya</h3>
+          <div class="founder-card__role">Chief Operating Officer</div>
+          <div class="founder-card__divider"></div>
+          <p class="founder-card__desc">Oversees Sentinel's operations and backend infrastructure. Responsible for deployment pipelines, edge computing orchestration, and ensuring the system runs reliably across high-density environments.</p>
+        </div>
+
+        <!-- Founder 3: Product Designer -->
+        <div class="founder-card" id="founder-design">
+          <div class="founder-card__index">03</div>
+          <div class="founder-card__photo-wrap">
+            <img src="assets/founder-aniruddh.jpg" alt="Aniruddh" class="founder-card__photo">
+          </div>
+          <h3 class="founder-card__name">Aniruddh</h3>
+          <div class="founder-card__role">CPO (Chief Product Officer)</div>
+          <div class="founder-card__divider"></div>
+          <p class="founder-card__desc">Shapes the product experience from control room to public dashboard. Leads UI architecture, user navigation flows, and ensures Sentinel is as intuitive as it is intelligent.</p>
+        </div>
+
+        <!-- Founder 4: Head of Product Strategy -->
+        <div class="founder-card" id="founder-strategy">
+          <div class="founder-card__index">04</div>
+          <div class="founder-card__photo-wrap">
+            <img src="assets/founder-pranavi.jpg" alt="Pranavi" class="founder-card__photo">
+          </div>
+          <h3 class="founder-card__name">Pranavi</h3>
+          <div class="founder-card__role">Head of Product Strategy & Growth</div>
+          <div class="founder-card__divider"></div>
+          <p class="founder-card__desc">Defines Sentinel's go-to-market roadmap and growth systems. Bridges technical capability with real-world deployment strategy, driving stakeholder alignment and product-market fit.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       SECTION 4 — TECHNICAL DEPTH
+       ════════════════════════════════════════════ -->
+  <section class="tech-depth section" id="tech">
+    <div class="container">
+
+      <div class="tech-depth__layout">
+
+        <!-- Left: Narrative -->
+        <div class="tech-depth__narrative">
+          <p class="tech-depth__label t-caption reveal">SYSTEM ARCHITECTURE</p>
+          <h2 class="tech-depth__title t-heading reveal parallax-heading">
+            No black boxes.<br>No trust-me layers.
+          </h2>
+
+          <!-- Technical callouts — label + short description -->
+          <div class="tech-depth__callouts">
+            <div class="tech-callout reveal">
+              <div class="tech-callout__icon">⊙</div>
+              <div class="tech-callout__text">Detection — Real-time human detection (YOLO-based)</div>
+            </div>
+            <div class="tech-callout reveal">
+              <div class="tech-callout__icon">σ</div>
+              <div class="tech-callout__text">Analysis — Density + flow mapping</div>
+            </div>
+            <div class="tech-callout reveal">
+              <div class="tech-callout__icon">Δ</div>
+              <div class="tech-callout__text">Prediction — Movement modeling under pressure</div>
+            </div>
+            <div class="tech-callout reveal">
+              <div class="tech-callout__icon">⇥</div>
+              <div class="tech-callout__text">Navigation — Dynamic exit allocation</div>
+            </div>
+            <div class="tech-callout reveal">
+              <div class="tech-callout__icon">◉</div>
+              <div class="tech-callout__text">Privacy — Face anonymization (adaptive blur)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Tech Stack + Terminal -->
+        <div class="tech-depth__stack">
+
+          <p class="t-caption" style="margin-bottom: var(--space-sm);">SYSTEM STACK</p>
+
+          <div class="tech-stack">
+            <div class="tech-stack__item">
+              <div class="tech-stack__dot tech-stack__dot--python"></div>
+              <div class="tech-stack__name">Python 3.11+</div>
+              <div class="tech-stack__tag">Runtime</div>
+              <div class="tech-stack__connector"></div>
+            </div>
+            <div class="tech-stack__item">
+              <div class="tech-stack__dot tech-stack__dot--cv"></div>
+              <div class="tech-stack__name">YOLOv8 / Custom CV</div>
+              <div class="tech-stack__tag">Detection</div>
+              <div class="tech-stack__connector"></div>
+            </div>
+            <div class="tech-stack__item">
+              <div class="tech-stack__dot tech-stack__dot--edge"></div>
+              <div class="tech-stack__name">ONNX Runtime</div>
+              <div class="tech-stack__tag">Inference</div>
+              <div class="tech-stack__connector"></div>
+            </div>
+            <div class="tech-stack__item">
+              <div class="tech-stack__dot tech-stack__dot--flask"></div>
+              <div class="tech-stack__name">FastAPI / Streamlit</div>
+              <div class="tech-stack__tag">Interface</div>
+              <div class="tech-stack__connector"></div>
+            </div>
+            <div class="tech-stack__item">
+              <div class="tech-stack__dot tech-stack__dot--valid"></div>
+              <div class="tech-stack__name">Adaptive Blur Engine</div>
+              <div class="tech-stack__tag">Privacy</div>
+            </div>
+          </div>
+
+          <!-- Terminal -->
+          <div class="tech-depth__terminal">
+            <div class="terminal__header">
+              <div class="terminal__dot terminal__dot--red"></div>
+              <div class="terminal__dot terminal__dot--yellow"></div>
+              <div class="terminal__dot terminal__dot--green"></div>
+              <span class="terminal__title">sentinel — control_engine.py</span>
+            </div>
+            <div class="terminal__body">
+              <span class="terminal__line"><span class="terminal__prompt">>>> </span><span class="terminal__cmd">system.init()</span></span>
+              <span class="terminal__line"><span class="terminal__output">[OK] Sentinel core initialized</span></span>
+              <span class="terminal__line">&nbsp;</span>
+              <span class="terminal__line"><span class="terminal__prompt">>>> </span><span class="terminal__cmd">crowd.scan(active)</span></span>
+              <span class="terminal__line"><span class="terminal__output">[SCAN] 1,247 entities detected</span></span>
+              <span class="terminal__line"><span class="terminal__output">[SCAN] Density mapping: complete</span></span>
+              <span class="terminal__line">&nbsp;</span>
+              <span class="terminal__line"><span class="terminal__prompt">>>> </span><span class="terminal__cmd">risk.level</span></span>
+              <span class="terminal__line"><span class="terminal__output">[RISK] Level: MODERATE</span></span>
+              <span class="terminal__line">&nbsp;</span>
+              <span class="terminal__line"><span class="terminal__prompt">>>> </span><span class="terminal__cmd">rerouting.paths()</span></span>
+              <span class="terminal__line"><span class="terminal__output">[NAV] 3 exit routes optimized</span></span>
+              <span class="terminal__line">&nbsp;</span>
+              <span class="terminal__line"><span class="terminal__prompt">>>> </span><span class="terminal__cmd">exit.balance(optimized)</span></span>
+              <span class="terminal__line"><span class="terminal__output">[EXIT] Load balanced — all gates active</span></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER / CTA
+       ════════════════════════════════════════════ -->
+  <footer class="footer section" id="contact">
+    <div class="container">
+
+      <div class="footer__cta-section">
+        <h2 class="footer__cta-title">Control the Crowd<br>Before It Controls Itself</h2>
+        <p class="footer__cta-sub">Private demo · Real-time system</p>
+        <a href="mailto:contact@sentinel.ai" class="btn-cta" id="cta-request-brief">Request Access</a>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Sentinel AI. All rights reserved.</span>
+        <div class="footer__links">
+          <a href="#" class="footer__link">Privacy</a>
+          <a href="#" class="footer__link">Terms</a>
+          <a href="#" class="footer__link">Documentation</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════ -->
+  <!-- GSAP Core -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <!-- ScrollTrigger Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- ScrollTo Plugin (for smooth nav scrolling) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <!-- Canvas Renderers -->
+  <script src="js/canvas.js"></script>
+  <!-- Main Animation Controller -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
